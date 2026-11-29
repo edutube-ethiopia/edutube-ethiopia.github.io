@@ -9,3 +9,5 @@
 .tutor-card .primary-button{margin-top:10px}
 .tutor-status{color:var(--muted);font-size:13px;min-height:24px}
 @media(max-width:760px){.tutor-layout{grid-template-columns:1fr}.connection-status{bottom:8px;left:8px;font-size:11px}}
+
+#installAppButton[hidden]{display:none!important}
