@@ -1,6 +1,6 @@
 /* EduTube Ethiopia offline shell — versioned cache, network-first HTML, cache-first static files. */
-const CACHE_NAME = "edutube-shell-v1";
-const SHELL = ["/", "/index.html", "/manifest.json", "/style.css", "/home-pro.css", "/upgrade.css", "/player-pro.css", "/super-controller.css", "/script.js", "/home-pro.js", "/upgrade.js", "/exam-center-pro.js", "/player-pro.js", "/super-controller.js", "/admin-advanced.js", "/app-upgrade.js", "/site-recovery.js", "/assets/favicon-64.png", "/assets/logo-192.png", "/assets/logo-512.png"];
+const CACHE_NAME = "edutube-shell-v2";
+const SHELL = ["/", "/index.html", "/manifest.json", "/style.css", "/home-pro.css", "/upgrade.css", "/player-pro.css", "/super-controller.css", "/script.js", "/home-pro.js", "/upgrade.js", "/exam-center-pro.js", "/player-pro.js", "/super-controller.js", "/admin-advanced.js", "/app-upgrade.js", "/app-upgrade.css", "/site-recovery.js", "/assets/favicon-64.png", "/assets/logo-192.png", "/assets/logo-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL).catch(()=>{})).then(()=>self.skipWaiting()));
 });
