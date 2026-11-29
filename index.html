@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="player-pro.css">
   <link rel="stylesheet" href="super-controller.css">
   <link rel="stylesheet" href="home-pro.css">
-  <link rel="stylesheet" href="upgrade.css">
+  <link rel="stylesheet" href="upgrade.css">\n  <link rel="stylesheet" href="app-upgrade.css">\n  <link rel="manifest" href="/manifest.json">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js" defer></script>
   
@@ -24,7 +24,7 @@
   <script src="upgrade.js" defer></script>
   
   
-  <script src="home-pro.js" defer></script>
+  <script src="home-pro.js" defer></script>\n  <script src="app-upgrade.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,14 +33,14 @@
       <button data-page="home" data-i18n="navHome">Home</button>
       <button data-page="library" data-i18n="navLibrary">Video Library</button>
       <button data-page="exams" data-i18n="navExams">Exam Center</button>
-      <button data-page="notes" data-i18n="navNotes">Notes</button>
+      <button data-page="notes" data-i18n="navNotes">Notes</button>\n      <button data-page="tutor">AI Study Tutor</button>
       <button data-page="contact">Contact</button>
     </nav>
     <div class="top-actions">
       <button id="themeButton" class="icon-button text-control" aria-label="Toggle theme" title="Toggle theme" type="button">Theme</button>
       <button id="languageButton" class="language-button" type="button">አማ</button>
       <button class="icon-button text-control" id="notificationShortcut" type="button" data-page="notifications" aria-label="Notifications">Alerts<span class="notification-dot hidden" id="notificationDot"></span></button>
-      <button id="menuButton" class="icon-button menu-button text-control" aria-label="Open menu" type="button">Menu</button>
+      <button id="installAppButton" class="icon-button text-control" type="button" hidden>Install App</button>\n      <button id="menuButton" class="icon-button menu-button text-control" aria-label="Open menu" type="button">Menu</button>
     </div>
   </header>
 
@@ -50,7 +50,7 @@
       <button class="side-link active" data-page="home"><span data-i18n="navHome">Home</span></button>
       <button class="side-link" data-page="library"><span data-i18n="navLibrary">Video Library</span></button>
       <button class="side-link" data-page="exams"><span data-i18n="navExams">Exam Center</span></button>
-      <button class="side-link" data-page="notes"><span data-i18n="navNotes">Notes</span></button>
+      <button class="side-link" data-page="notes"><span data-i18n="navNotes">Notes</span></button>\n      <button class="side-link" data-page="tutor"><span>🤖</span><span>AI Study Tutor</span></button>
       <button class="side-link" data-page="contact"><span>Contact & Support</span></button>
       <button class="side-link" data-page="favorites"><span data-i18n="navFavorites">Favorites</span></button>
       <p class="side-label second-label" data-i18n="yourSpace">YOUR SPACE</p>
@@ -225,7 +225,7 @@
 
 
             <section class="page" id="page-notifications"><div class="page-heading"><div><span class="eyebrow">YOUR UPDATES</span><h1>Notifications</h1><p>Lesson milestones and exam updates.</p></div><button class="small-button" id="clearNotifications" type="button">Clear all</button></div><div class="dashboard-panel"><div id="notificationList" class="activity-list"></div></div></section>
-            <section class="page" id="page-contact">
+            <section class="page" id="page-tutor">\n        <div class="page-heading"><div><span class="eyebrow">AI-POWERED STUDY WORKFLOW</span><h1>AI Study Tutor</h1><p>Ask a question, get a guided explanation from ChatGPT, and continue learning with EduTube.</p></div></div>\n        <div class="tutor-layout"><article class="tutor-card"><h2>What do you want to understand?</h2><p>Write a question about a school subject, concept, formula, or exam question.</p><div class="tutor-prompts"><button type="button" data-tutor-prompt="Explain Newton’s laws of motion with Ethiopian everyday examples.">Physics</button><button type="button" data-tutor-prompt="Explain photosynthesis step by step in Amharic.">Biology</button><button type="button" data-tutor-prompt="Teach me quadratic equations with solved examples.">Mathematics</button><button type="button" data-tutor-prompt="Help me understand a chemistry concept and give practice questions.">Chemistry</button></div><textarea id="tutorQuestion" maxlength="2000" placeholder="Type your question here…"></textarea><button id="tutorAsk" class="primary-button" type="button">Ask AI Tutor ↗</button><p class="tutor-status" id="tutorStatus" aria-live="polite">Your question opens ChatGPT in a new tab. No student account is needed.</p></article><aside class="tutor-suggestion"><h2>How to get a good answer</h2><ol><li>Write your grade and subject.</li><li>Say which part is confusing.</li><li>Ask for an Amharic explanation with examples.</li><li>Ask for practice questions after the explanation.</li></ol><p><strong>Privacy:</strong> This feature opens an external AI service. Do not enter passwords, personal details, or private school information.</p></aside></div>\n      </section>\n      <section class="page" id="page-contact">
         <div class="page-heading"><div><span class="eyebrow">WE ARE HERE TO HELP</span><h1>Contact ZSecret For Free</h1><p>Questions, feedback, corrections, or partnership enquiries — reach our support team.</p></div></div>
         <div class="contact-grid">
           <article class="contact-card"><span class="contact-kicker">EMAIL SUPPORT</span><h2>Talk to our team</h2><p>For account help, learning content corrections, technical issues, or general enquiries.</p><a class="primary-button contact-link" href="mailto:support.edutubeethiopia@gmail.com">support.edutubeethiopia@gmail.com</a></article>
