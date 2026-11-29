@@ -347,6 +347,24 @@ document.addEventListener("DOMContentLoaded",()=>{
 
  if(localStorage.getItem(STORAGE.theme)==="light")document.body.classList.add("light");
  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  // Secret admin shortcut: seven logo taps within 5 seconds opens login.
+  const adminLogo=document.querySelector(".brand");
+  let adminTapCount=0,adminTapTimer=null;
+  adminLogo?.addEventListener("click",function(){
+    adminTapCount++;
+    if(adminTapTimer)clearTimeout(adminTapTimer);
+    adminTapTimer=setTimeout(()=>{adminTapCount=0;adminTapTimer=null;},5000);
+    if(adminTapCount===7){
+      adminTapCount=0;clearTimeout(adminTapTimer);adminTapTimer=null;
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      const adminPage=document.getElementById("page-admin");
+      if(adminPage){adminPage.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+      const login=document.getElementById("adminLoginForm");
+      if(login)login.style.display="";
+      document.getElementById("adminWorkspace")?.classList.add("hidden");
+      document.getElementById("adminStatus")?.replaceChildren();
+    }
+  });
  document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",()=>{$("videoGrade").value=b.dataset.grade;showPage("library");renderVideos()}));
  document.querySelectorAll("[data-home-subject]").forEach(b=>b.addEventListener("click",()=>{$("videoSubject").value=b.dataset.homeSubject;showPage("library");renderVideos()}));
  $("languageButton").addEventListener("click",toggleLanguage);$("themeButton").addEventListener("click",toggleTheme);$("menuButton").addEventListener("click",toggleSidebar);
