@@ -463,39 +463,37 @@
   </div>
 </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <footer class="site-footer"><span>© <span id="year"></span> ZSecret For Free</span><span data-i18n="footerText">Learn at your pace. Build your future.</span></footer>
+  <footer class="site-footer"><span>© <span id="year"></span> ZSecret For Free</span><span id="secretTextTrigger" data-i18n="footerText">Learn at your pace. Build your future.</span></footer>
   <script src="site-recovery.js"></script>
-<!-- Hidden admin access: tap the brand TEXT 7 times within 5 seconds -->
+<!-- Secret admin entry: tap the new footer text 7 times in 5 seconds -->
 <script>
 (function(){
-  let taps=0, firstTap=0, resetTimer;
-  function reset(){taps=0;firstTap=0;clearTimeout(resetTimer);}
-  document.addEventListener("click",function(e){
-    const brandText=e.target.closest(".brand span");
-    if(!brandText)return;
+  let count=0,started=0,timer;
+  const trigger=document.getElementById("secretTextTrigger");
+  if(!trigger)return;
+  trigger.style.cursor="text";
+  trigger.addEventListener("click",function(e){
     const now=Date.now();
-    if(!firstTap || now-firstTap>5000){taps=0;firstTap=now;}
-    taps++;
-    clearTimeout(resetTimer);
-    resetTimer=setTimeout(reset,5000);
-    if(taps>=7){
+    if(!started||now-started>5000){count=0;started=now;}
+    count++;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{count=0;started=0;},5000);
+    if(count===7){
       e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      reset();
-      if(typeof showPage==="function") showPage("admin");
+      count=0;started=0;clearTimeout(timer);
+      if(typeof showPage==="function")showPage("admin");
       else {
         document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
         document.getElementById("page-admin")?.classList.add("active");
       }
-      const form=document.getElementById("adminLoginForm");
-      if(form){form.classList.remove("hidden");form.style.display="";}
+      const login=document.getElementById("adminLoginForm");
+      if(login){login.classList.remove("hidden");login.style.display="";}
       document.getElementById("adminWorkspace")?.classList.add("hidden");
-      document.getElementById("adminPassword")?.value="";
+      const pass=document.getElementById("adminPassword");if(pass)pass.value="";
       document.getElementById("adminEmail")?.focus();
       window.scrollTo({top:0,behavior:"auto"});
     }
-  },true);
+  });
 })();
 </script>
 </body>
