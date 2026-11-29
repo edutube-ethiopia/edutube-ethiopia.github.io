@@ -12,18 +12,6 @@
     if(navigator.serviceWorker && window.isSecureContext){
       navigator.serviceWorker.register("/offline-worker.js").catch(err=>console.warn("Offline support unavailable:",err));
     }
-    // Hidden admin entry: tap the brand logo 7 times within 5 seconds.
-    const brand=$(".brand");let taps=0,tapWindow=null;
-    brand?.addEventListener("click",()=>{
-      taps++;
-      if(tapWindow)clearTimeout(tapWindow);
-      tapWindow=setTimeout(()=>{taps=0;tapWindow=null;},5000);
-      if(taps>=7){
-        taps=0;clearTimeout(tapWindow);tapWindow=null;
-        if(typeof window.showPage==="function")window.showPage("admin");
-        else document.querySelector('[data-page="admin"]')?.click();
-      }
-    });
     const install=$("installAppButton");
     install?.addEventListener("click",async()=>{
       if(!deferredPrompt)return;
