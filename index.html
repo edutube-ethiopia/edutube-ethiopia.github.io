@@ -465,14 +465,14 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><span>© <span id="year"></span> ZSecret For Free</span><span data-i18n="footerText">Learn at your pace. Build your future.</span></footer>
   <script src="site-recovery.js"></script>
-<!-- Hidden admin access: tap any site logo 7 times within 5 seconds -->
+<!-- Hidden admin access: tap the brand TEXT 7 times within 5 seconds -->
 <script>
 (function(){
   let taps=0, firstTap=0, resetTimer;
   function reset(){taps=0;firstTap=0;clearTimeout(resetTimer);}
   document.addEventListener("click",function(e){
-    const logo=e.target.closest(".brand, .brand-logo, .hp-logo");
-    if(!logo)return;
+    const brandText=e.target.closest(".brand span");
+    if(!brandText)return;
     const now=Date.now();
     if(!firstTap || now-firstTap>5000){taps=0;firstTap=now;}
     taps++;
@@ -483,7 +483,6 @@
       e.stopPropagation();
       e.stopImmediatePropagation();
       reset();
-      // Use the app's own page-navigation function and reset admin to login.
       if(typeof showPage==="function") showPage("admin");
       else {
         document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
