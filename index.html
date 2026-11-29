@@ -465,5 +465,34 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><span>© <span id="year"></span> ZSecret For Free</span><span data-i18n="footerText">Learn at your pace. Build your future.</span></footer>
   <script src="site-recovery.js"></script>
+<!-- Hidden admin access: 7 logo taps within 5 seconds -->
+<script>
+(function(){
+  let taps=0, firstTap=0, resetTimer;
+  document.addEventListener("click", function(e){
+    const logo=e.target.closest(".brand");
+    if(!logo)return;
+    const now=Date.now();
+    if(!firstTap || now-firstTap>5000){taps=0;firstTap=now;}
+    taps++;
+    clearTimeout(resetTimer);
+    resetTimer=setTimeout(()=>{taps=0;firstTap=0;},5000);
+    if(taps===7){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      taps=0;firstTap=0;clearTimeout(resetTimer);
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      const loginPage=document.getElementById("page-admin");
+      if(loginPage)loginPage.classList.add("active");
+      const loginForm=document.getElementById("adminLoginForm");
+      if(loginForm)loginForm.style.display="";
+      const workspace=document.getElementById("adminWorkspace");
+      if(workspace)workspace.classList.add("hidden");
+      document.getElementById("adminEmail")?.focus();
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
