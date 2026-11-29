@@ -39,7 +39,6 @@
       <button data-page="exams" data-i18n="navExams">Exam Center</button>
       <button data-page="notes" data-i18n="navNotes">Notes</button>
       <button data-page="contact">Contact</button>
-      <button data-page="demo-admin">Admin Dashboard</button>
       <button data-page="admin">Admin Dashboard</button>
     </nav>
     <div class="top-actions">
@@ -61,7 +60,6 @@
       <button class="side-link" data-page="exams"><span data-i18n="navExams">Exam Center</span></button>
       <button class="side-link" data-page="notes"><span data-i18n="navNotes">Notes</span></button>
       <button class="side-link" data-page="contact"><span>Contact & Support</span></button>
-      <button class="side-link" data-page="demo-admin"><span>Admin Dashboard (Demo)</span></button>
       <button class="side-link" data-page="favorites"><span data-i18n="navFavorites">Favorites</span></button>
       <p class="side-label second-label" data-i18n="yourSpace">YOUR SPACE</p>
       <button class="side-link" data-page="dashboard"><span data-i18n="navDashboard">Dashboard</span></button>
@@ -245,49 +243,7 @@
         </div>
         <p class="contact-disclaimer">ZSecret For Free provides educational materials for learning support. Content may require review and may be updated. Students should follow their school curriculum and teachers’ guidance.</p>
       </section>
-      <section class="page" id="page-demo-admin">
-  <div class="demo-admin-shell">
-    <div class="demo-admin-notice">DEMO ONLY · Frontend simulation · No real account</div>
-    <div class="demo-admin-login-wrap" id="demoAdminLoginWrap">
-      <div class="demo-admin-login-card">
-        <div class="demo-admin-mark">⌘</div>
-        <p class="demo-admin-eyebrow">ZSECRET FOR FREE · DEMO</p>
-        <h1>Admin Dashboard</h1>
-        <p class="demo-admin-muted">Enter any phone number and password to preview the demo dashboard. Nothing is saved or sent.</p>
-        <form id="demoAdminLoginForm">
-          <label>Phone number<input id="demoAdminPhone" type="tel" autocomplete="off" placeholder="+251 9XX XXX XXX" required></label>
-          <label>Password<input id="demoAdminPassword" type="password" autocomplete="off" placeholder="Enter any password" required></label>
-          <button type="submit" class="demo-admin-primary">Log in to demo</button>
-        </form>
-        <p class="demo-admin-disclaimer">This is a mock interface. It does not authenticate anyone and is not connected to the real Admin Panel.</p>
-      </div>
-    </div>
-    <div id="demoAdminDashboard" hidden>
-      <header class="demo-admin-head">
-        <div><p class="demo-admin-eyebrow">DEMO CONTROL CENTER</p><h1>Dashboard overview</h1><p class="demo-admin-muted">Welcome! This screen uses sample numbers only.</p></div>
-        <button type="button" id="demoAdminLogout" class="demo-admin-ghost">Log out</button>
-      </header>
-      <div class="demo-admin-kpis">
-        <article><span>Students</span><strong>12,480</strong><small>Sample metric</small></article>
-        <article><span>Video lessons</span><strong>248</strong><small>Sample metric</small></article>
-        <article><span>Study notes</span><strong>936</strong><small>Sample metric</small></article>
-        <article><span>Practice exams</span><strong>72</strong><small>Sample metric</small></article>
-      </div>
-      <div class="demo-admin-grid">
-        <section class="demo-admin-panel"><h2>Quick actions</h2><div class="demo-admin-actions">
-          <button type="button" data-demo-action="Add video lesson">＋ Add video lesson</button>
-          <button type="button" data-demo-action="Upload study notes">⇧ Upload study notes</button>
-          <button type="button" data-demo-action="Create practice exam">✎ Create practice exam</button>
-          <button type="button" data-demo-action="View students">♙ View students</button>
-        </div></section>
-        <section class="demo-admin-panel"><h2>Recent activity</h2><div class="demo-admin-activity"><p><b>New lesson added</b><small>Grade 12 · Physics · Sample data</small></p><p><b>Notes updated</b><small>Grade 10 · Biology · Sample data</small></p><p><b>Exam created</b><small>Grade 11 · Chemistry · Sample data</small></p></div></section>
-      </div>
-      <section class="demo-admin-panel demo-admin-preview"><h2>Preview panel</h2><p id="demoAdminActionMessage">Select a quick action to preview a demo message.</p></section>
-      <p class="demo-admin-disclaimer">DEMO MODE: buttons are visual previews only. No content is uploaded, edited, deleted, or viewed. This page is isolated from the real Admin Panel.</p>
-    </div>
-  </div>
-</section>
-<section class="page" id="page-admin">
+      <section class="page" id="page-admin">
         <div class="page-heading"><div><h1>Secure Admin Panel</h1></div><span class="admin-status" id="adminStatus"></span></div>
         <div class="admin-warning" id="adminNotice" aria-live="polite"></div>
         <form id="adminLoginForm" class="admin-form admin-login"><h2> Admin sign in</h2>
