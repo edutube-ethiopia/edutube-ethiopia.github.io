@@ -465,31 +465,36 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><span>© <span id="year"></span> ZSecret For Free</span><span data-i18n="footerText">Learn at your pace. Build your future.</span></footer>
   <script src="site-recovery.js"></script>
-<!-- Hidden admin access: 7 logo taps within 5 seconds -->
+<!-- Hidden admin access: tap any site logo 7 times within 5 seconds -->
 <script>
 (function(){
   let taps=0, firstTap=0, resetTimer;
-  document.addEventListener("click", function(e){
-    const logo=e.target.closest(".brand");
+  function reset(){taps=0;firstTap=0;clearTimeout(resetTimer);}
+  document.addEventListener("click",function(e){
+    const logo=e.target.closest(".brand, .brand-logo, .hp-logo");
     if(!logo)return;
     const now=Date.now();
     if(!firstTap || now-firstTap>5000){taps=0;firstTap=now;}
     taps++;
     clearTimeout(resetTimer);
-    resetTimer=setTimeout(()=>{taps=0;firstTap=0;},5000);
-    if(taps===7){
+    resetTimer=setTimeout(reset,5000);
+    if(taps>=7){
       e.preventDefault();
+      e.stopPropagation();
       e.stopImmediatePropagation();
-      taps=0;firstTap=0;clearTimeout(resetTimer);
-      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-      const loginPage=document.getElementById("page-admin");
-      if(loginPage)loginPage.classList.add("active");
-      const loginForm=document.getElementById("adminLoginForm");
-      if(loginForm)loginForm.style.display="";
-      const workspace=document.getElementById("adminWorkspace");
-      if(workspace)workspace.classList.add("hidden");
+      reset();
+      // Use the app's own page-navigation function and reset admin to login.
+      if(typeof showPage==="function") showPage("admin");
+      else {
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+        document.getElementById("page-admin")?.classList.add("active");
+      }
+      const form=document.getElementById("adminLoginForm");
+      if(form){form.classList.remove("hidden");form.style.display="";}
+      document.getElementById("adminWorkspace")?.classList.add("hidden");
+      document.getElementById("adminPassword")?.value="";
       document.getElementById("adminEmail")?.focus();
-      window.scrollTo({top:0,behavior:"instant"});
+      window.scrollTo({top:0,behavior:"auto"});
     }
   },true);
 })();
