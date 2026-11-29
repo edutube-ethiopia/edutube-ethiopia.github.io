@@ -1,13 +1,6 @@
 /* New app upgrade components */
 .connection-status{position:fixed;bottom:12px;left:12px;z-index:60;padding:7px 12px;border-radius:999px;background:#17211d;color:#9ee6c2;border:1px solid #34785b;font-size:12px;box-shadow:0 6px 24px #0003}
 .connection-status.is-offline{background:#33251a;color:#ffd09a;border-color:#99612b}
-.tutor-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:18px}
-.tutor-card,.tutor-suggestion{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:20px}
-.tutor-card textarea{width:100%;min-height:130px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);resize:vertical}
-.tutor-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tutor-prompts button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 12px;color:var(--text)}
-.tutor-card .primary-button{margin-top:10px}
-.tutor-status{color:var(--muted);font-size:13px;min-height:24px}
-@media(max-width:760px){.tutor-layout{grid-template-columns:1fr}.connection-status{bottom:8px;left:8px;font-size:11px}}
+@media(max-width:760px){.connection-status{bottom:8px;left:8px;font-size:11px}}
 
 #installAppButton[hidden]{display:none!important}
